@@ -73,12 +73,20 @@ namespace ProgramaciónSemana2Ejercicio2
 
         private bool TodosLosEnemigosMuertos()
         {
-            return enemigos.All(e => !e.EstaVivo());
+            for (int i = 0; i < enemigos.Count; i++)
+            {
+                if (enemigos[i].EstaVivo())
+                {
+                    return false;
+                }
+            }
+            return true;
         }
+
 
         private void MostrarEnemigos()
         {
-            Console.WriteLine("\n--- Enemigos ---");
+            Console.WriteLine("\n Enemigos ");
             for (int i = 0; i < enemigos.Count; i++)
             {
                 if (enemigos[i].EstaVivo())
