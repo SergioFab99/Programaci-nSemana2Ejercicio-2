@@ -86,22 +86,25 @@ namespace ProgramaciónSemana2Ejercicio2
 
         private void MostrarEnemigos()
         {
-            Console.WriteLine("\n Enemigos ");
+            Console.WriteLine("\n Enemigos");
+
             for (int i = 0; i < enemigos.Count; i++)
             {
-                if (enemigos[i].EstaVivo())
-                {
-                    string tipo = enemigos[i] is EnemigoRango ? "Rango" : "Melee";
-                    string info = "";
-                    if (enemigos[i] is EnemigoRango rango)
-                    {
-                        info = $"Balas: {(rango.TieneBalas() ? "Sí" : "No")}";
-                    }
+                var enemigo = enemigos[i];
 
-                    Console.WriteLine($"{i + 1}. Enemigo {tipo} - Vida: {enemigos[i].Vida}, Daño: {enemigos[i].ObtenerDaño()} {info}");
-                }
+                if (!enemigo.EstaVivo())
+                    continue;
+
+                string tipo = (enemigo is EnemigoRango) ? "Rango" : "Melee";
+                string info = "";
+
+                if (enemigo is EnemigoRango rango)
+                    info = $"Balas: {(rango.TieneBalas() ? "Sí" : "No")}";
+
+                Console.WriteLine($"{i + 1}. Enemigo {tipo} - Vida: {enemigo.Vida}, Daño: {enemigo.ObtenerDaño()} {info}");
             }
         }
+
 
         private int PedirSeleccionEnemigo()
         {
